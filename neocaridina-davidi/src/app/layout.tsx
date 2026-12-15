@@ -1,33 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist_Mono } from "next/font/google";
+import Pond from "@/pond/Pond";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
+const fraunces = Fraunces({ variable: "--font-serif", subsets: ["latin"], style: ["italic"], weight: ["600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: "The Aquascape",
-  description: "My world in an aquarium",
+  metadataBase: new URL("https://alandev05.com"),
+  title: { default: "Alan Nguyen", template: "%s · Alan Nguyen" },
+  description: "Alan Nguyen, software engineer in Boston: projects, experience, and a koi pond.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${mono.variable} ${fraunces.variable}`}>
+        <Pond nameFamily={fraunces.style.fontFamily} monoFamily={mono.style.fontFamily}>
+          {children}
+        </Pond>
       </body>
     </html>
   );

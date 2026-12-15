@@ -1,33 +1,819 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  --ink: #f3ece0;
+  --ink-soft: rgba(243, 236, 224, 0.65);
+  --amber: #f2c27a;
+  --water: #173a3c;
+  --lift: 0 2px 10px rgba(4, 20, 20, 0.7);
+  --mono: var(--font-mono), ui-monospace, Menlo, monospace;
+  --serif: var(--font-serif), Georgia, serif;
+  --x0: clamp(24px, 5vw, 72px);
+  --list-w: clamp(330px, 27vw, 400px);
+  --pane-r: clamp(20px, 4vw, 64px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-theme-gray: #858585;
-}
-
-/* Always use black background regardless of system theme */
-:root {
-  --background: #000000 !important;
-  --foreground: #ffffff !important;
-}
-
-.text-raleway{
-  font-family: "Raleway", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 100;
-  font-style: normal;
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--water);
+  color: var(--ink);
+  font-family: var(--mono);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ── the pond and its layers ── */
+.pond {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 520px;
+  overflow: hidden;
+  user-select: none;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.layer.gl {
+  pointer-events: none;
+}
+
+/* everything you read sits on top of the water, on the name's layer, with its shadow */
+.hero,
+.nav,
+.list,
+.letter,
+.branches {
+  text-shadow: var(--lift);
+}
+.hero {
+  position: absolute;
+  left: var(--x0);
+  bottom: clamp(28px, 6vh, 56px);
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.list,
+.letter,
+.branches,
+.graph li {
+  pointer-events: none;
+}
+.list a,
+.letter p,
+.letter a,
+.heading,
+.tip a,
+.tip.head,
+.graph .event,
+.legend {
+  pointer-events: auto;
+}
+.hero.away {
+  opacity: 0;
+}
+.hero .name {
+  display: block;
+  --title-from: #f3ece0;
+  --title-to: #f3ece0;
+  --title-glow: 0;
+  --pond: #0f3533;
+  filter: drop-shadow(var(--lift));
+}
+
+.nav {
+  position: absolute;
+  top: 24px;
+  right: clamp(14px, 5vw, 62px);
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  background: rgba(10, 30, 34, 0.5);
+}
+.nav a:hover {
+  color: #fff;
+}
+.nav a.on {
+  color: var(--amber);
+}
+
+.heading {
+  margin: 0 0 8px;
+  font: 500 32px/1.2 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.amber {
+  color: var(--amber);
+}
+
+/* ── projects: the names on the water ── */
+.list {
+  position: absolute;
+  left: var(--x0);
+  top: max(96px, 12vh);
+  width: calc(var(--list-w) - var(--x0) - 24px);
+  animation: surface 0.7s ease both;
+}
+.list ul {
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+}
+.list li {
+  margin: 0 0 4px;
+}
+.list li a {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s, font-size 0.3s;
+}
+.list li a:hover,
+.list li.on a {
+  color: var(--amber);
+}
+.list li.on a {
+  font-size: 19px;
+}
+
+/* ── about: a letter on the water ── */
+.letter {
+  position: absolute;
+  left: var(--x0);
+  top: max(96px, 12vh);
+  width: min(520px, 40vw);
+  user-select: text;
+  animation: surface 0.7s ease both;
+}
+.letter p {
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+.letter .links {
+  margin-top: 28px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 14px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.lk {
+  border-bottom: 1px solid rgba(243, 236, 224, 0.4);
+}
+.lk:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+/* ── experience: a git history, newest first ── */
+.branches {
+  position: absolute;
+  left: var(--x0);
+  top: max(96px, 12vh);
+  animation: surface 0.7s ease both;
+}
+.graph {
+  position: relative;
+  margin-top: 26px;
+}
+.graph > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  filter: drop-shadow(var(--lift));
+}
+.graph > svg * {
+  transition: stroke-opacity 0.25s, stroke-width 0.25s;
+}
+.graph ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.graph li {
+  position: absolute;
+  left: calc(var(--lanes) + 14px);
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+.graph .event {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(243, 236, 224, 0.5);
+}
+.legend {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(243, 236, 224, 0.45);
+  white-space: nowrap;
+}
+.tip a,
+.tip.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+.tag {
+  box-sizing: border-box;
+  width: 15ch;
+  text-align: center;
+  padding: 3px 6px;
+  border: 1px solid var(--c);
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+  background: rgba(10, 30, 34, 0.55);
+  transition: background 0.2s, color 0.2s;
+}
+.tip a:hover .tag,
+.tip.on .tag {
+  background: var(--c);
+  color: #0c2a2a;
+}
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.org {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.tip.on .org,
+.tip a:hover .org {
+  color: var(--amber);
+}
+.when {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(243, 236, 224, 0.6);
+}
+
+/* ── the glass pane ── */
+.pane {
+  position: absolute;
+  right: var(--pane-r);
+  top: 50%;
+  width: min(470px, 42vw);
+  max-height: calc(100% - 120px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px 28px;
+  border-radius: 3px;
+  transform: translateY(-50%);
+  background: linear-gradient(165deg, rgba(225, 250, 244, 0.16), rgba(10, 40, 40, 0.28) 50%, rgba(10, 40, 40, 0.34));
+  backdrop-filter: blur(13px) saturate(1.3) brightness(0.78);
+  -webkit-backdrop-filter: blur(13px) saturate(1.3) brightness(0.78);
+  border: 1px solid rgba(235, 255, 250, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 30px 70px rgba(0, 12, 12, 0.35);
+  scrollbar-width: thin;
+  user-select: text;
+  animation: land 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: width 0.7s cubic-bezier(0.3, 0.6, 0.2, 1), height 0.7s cubic-bezier(0.3, 0.6, 0.2, 1), background 0.7s;
+}
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -10px -14px 6px 0;
+}
+/* with nothing on its left, the header gives its row back: the × sits beside the title */
+.pane-head:not(:has(.pane-label, .back)) {
+  justify-content: flex-end;
+  margin-bottom: -34px;
+}
+.pane-label,
+.back {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.back {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+}
+.back:hover {
+  color: var(--ink);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  color: #d8cdb8;
+}
+.close:hover {
+  color: #fff;
+}
+.kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.title {
+  margin: 4px 0 8px;
+  font: 600 36px/1.1 var(--mono);
+  letter-spacing: 0.02em;
+}
+.sub {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.body {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.meta.event {
+  margin: -8px 0 16px;
+}
+.meta {
+  margin: 4px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 16px 0 0;
+  font-size: 11px;
+}
+.row-label {
+  color: #a99d88;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.chip {
+  padding: 3px 8px;
+  border: 1px solid rgba(243, 236, 224, 0.22);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bullets li {
+  position: relative;
+  padding-left: 16px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  background: var(--amber);
+}
+.details {
+  display: grid;
+  place-items: center;
+  margin: 18px 0 0;
+  min-height: 44px;
+  background: rgba(242, 194, 122, 0.08);
+  border: 1px solid rgba(242, 194, 122, 0.45);
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.details:hover {
+  background: rgba(242, 194, 122, 0.16);
+}
+
+/* media: the demo video and screenshots */
+.media {
+  position: relative;
+  margin: 4px 0 8px;
+  aspect-ratio: 16 / 10;
+  background: rgba(3, 16, 16, 0.75);
+  border: 1px solid rgba(243, 236, 224, 0.14);
+  overflow: hidden;
+}
+.media img {
+  object-fit: contain;
+}
+.media iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.media > a {
+  display: block;
+  height: 100%;
+  cursor: zoom-in;
+}
+.play {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+.play img {
+  object-fit: cover;
+  opacity: 0.85;
+}
+.play:hover img {
+  opacity: 1;
+}
+.play-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: rgba(8, 26, 26, 0.72);
+  border: 1px solid rgba(243, 236, 224, 0.5);
+  font-size: 18px;
+  pointer-events: none;
+}
+.play-dot.sm {
+  width: 22px;
+  height: 22px;
+  font-size: 8px;
+  padding-left: 1px;
+}
+.thumbs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+.thumbs button {
+  position: relative;
+  width: 76px;
+  height: 48px;
+  padding: 0;
+  background: rgba(3, 16, 16, 0.75);
+  border: 1px solid rgba(243, 236, 224, 0.22);
+  cursor: pointer;
+  overflow: hidden;
+}
+.thumbs button.on {
+  border-color: var(--amber);
+}
+.thumbs img {
+  object-fit: cover;
+}
+
+/* FULL DETAILS: the pane widens leftward into a reading sheet */
+.pane.deep {
+  width: calc(100% - var(--list-w) - var(--pane-r));
+  height: calc(100% - 130px);
+  max-height: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, rgba(225, 250, 244, 0.1), rgba(6, 30, 30, 0.7) 30%, rgba(6, 28, 28, 0.78));
+}
+.pane.deep .pane-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 3.5vw, 56px);
+}
+.pane.deep .side {
+  overflow: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+}
+.story {
+  overflow: auto;
+  max-width: 68ch;
+  padding: 4px 8px 40px 0;
+  scrollbar-width: thin;
+  animation: surface 0.6s 0.25s ease both;
+}
+.pane.deep .media {
+  margin-top: 10px;
+}
+.pane.deep .thumbs button {
+  width: 112px;
+  height: 70px;
+}
+.story .lede {
+  margin: 0 0 26px;
+  font: 500 clamp(17px, 1.5vw, 21px) / 1.5 var(--mono);
+}
+.story p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #e9e2d4;
+}
+.story p.placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+  border-left: 2px dashed rgba(242, 194, 122, 0.5);
+  padding-left: 12px;
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* short screens: the letter needs the room the name would take */
+@media (max-height: 820px) {
+  .on-about .hero,
+  .on-experience .hero {
+    opacity: 0;
+  }
+}
+
+/* ── phones: the pane becomes a sheet on the water's lower half ── */
+@media (max-width: 759px) {
+  .heading {
+    font-size: 24px;
+  }
+  .list,
+  .letter {
+    top: 84px;
+  }
+  .letter {
+    width: auto;
+    right: var(--x0);
+    bottom: 24px;
+    overflow: auto;
+  }
+  .nav {
+    right: 8px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  .nav a {
+    padding: 0 8px;
+  }
+  .list {
+    width: auto;
+    right: var(--x0);
+  }
+  /* an open pane takes the screen below the nav; its × brings the list back */
+  .pond:has(.pane) .hero,
+  .pond:has(.pane) .list,
+  .pond:has(.pane) .branches,
+  .on-about .hero {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* no hover to protect here: the letter must take a finger anywhere in it, or its gaps would not scroll */
+  .on-about .letter {
+    pointer-events: auto;
+  }
+  /* a short pane is a card on the water, not a sheet over it; a long one stops above the bottom edge */
+  .pane:not(.deep) {
+    bottom: auto;
+    max-height: calc(100% - 84px);
+  }
+  .pane.deep .story {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(243, 236, 224, 0.12);
+  }
+  .pane,
+  .pane.deep {
+    left: 12px;
+    right: 12px;
+    top: 72px;
+    bottom: 12px;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: auto;
+    display: block;
+    transform: none;
+    background: linear-gradient(165deg, rgba(225, 250, 244, 0.1), rgba(6, 30, 30, 0.82) 30%, rgba(6, 28, 28, 0.88));
+  }
+  .pane.deep .pane-body {
+    display: block;
+  }
+  .pane.deep .side,
+  .story {
+    overflow: visible;
+  }
+  .branches {
+    top: 84px;
+  }
+  .when {
+    display: none;
+  }
+}
+
+/* phones, and any screen too short for the floating layout (a phone on its side):
+   panes scroll, so the way out stays pinned and the bottom edge fades */
+@media (max-width: 759px), (max-height: 560px) {
+  /* the way out stays in reach however far the pane is scrolled */
+  .pane .pane-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .pane.deep .pane-head {
+    top: -24px; /* sticky is measured inside the pane's padding: this pins the bar to the very top edge */
+    margin: -24px -28px 6px;
+    padding: 10px 14px 10px 28px;
+    background: linear-gradient(rgb(6, 28, 28) 70%, rgba(6, 28, 28, 0));
+  }
+  .pane:not(.deep) .close {
+    border-radius: 50%;
+    background: rgba(6, 28, 28, 0.72);
+  }
+  /* the pane scrolls: its bottom edge fades so the cut-off line reads as more below */
+  .pane::after {
+    content: "";
+    position: sticky;
+    bottom: -24px;
+    display: block;
+    height: 40px;
+    margin: -16px -28px -24px;
+    background: linear-gradient(rgba(6, 28, 28, 0), rgba(6, 28, 28, 0.92));
+    pointer-events: none;
+  }
+}
+
+/* a short screen (a phone on its side, a squat window): the pond fits the screen instead of running
+   past it, and anything taller than the screen scrolls inside its own column */
+@media (max-height: 560px) and (min-width: 760px) {
+  .pond {
+    min-height: 0;
+  }
+  .pond:not(.on-home) .hero {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .heading {
+    margin-bottom: 14px;
+  }
+  .list,
+  .letter,
+  .branches {
+    top: 84px;
+    bottom: 12px;
+    overflow: auto;
+    pointer-events: auto;
+    scrollbar-width: none;
+  }
+  .pane,
+  .pane.deep {
+    top: 72px;
+    bottom: 12px;
+    max-height: none;
+    transform: none;
+  }
+  /* with a role open beside it, the graph keeps only its names: the detail lines would run under the glass */
+  .pond:has(.pane) .branches .when {
+    display: none;
+  }
+  /* a scrolling column clips sideways too: the graph's labels need the width to the screen edge */
+  .branches {
+    right: 24px;
+    width: auto;
+  }
+  .pane:not(.deep) {
+    bottom: auto;
+    max-height: calc(100% - 84px);
+  }
+  .pane.deep {
+    display: block;
+    height: auto;
+    overflow: auto;
+  }
+  .pane.deep .pane-body {
+    display: block;
+  }
+  .pane.deep .side,
+  .story {
+    overflow: visible;
+  }
+  .pane.deep .story {
+    margin-top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* on phones the letter takes the width, so the portrait comes into it; wider, the pond draws it on the floor beside the letter */
+.portrait {
+  display: none;
+  width: 100%;
+  margin: 28px 0 8px;
+}
+@media (max-width: 759px) {
+  .portrait {
+    display: block;
+  }
+}
+
+/* fingers, not cursors: every link in a pane or the letter gets a tappable height without moving its text */
+@media (pointer: coarse) {
+  .lk {
+    padding: 10px 0 2px;
+    margin-top: -10px;
+  }
+  .links {
+    row-gap: 14px;
+  }
+}
+
+/* touches that start on open water draw ripples instead of scrolling (panes and the letter still scroll) */
+.pond {
+  touch-action: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
