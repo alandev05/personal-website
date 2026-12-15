@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Pond from "@/pond/Pond";
 import "./globals.css";
 
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
-const fraunces = Fraunces({ variable: "--font-serif", subsets: ["latin"], style: ["italic"], weight: ["600", "700", "800"] });
+/* Fraunces ships with the site (SIL OFL): fetched from Google at build time, its URL sometimes came back
+   in a dynamic form Turbopack cannot resolve, and the production build failed */
+const fraunces = localFont({
+  src: "../fonts/fraunces-italic-latin.woff2",
+  variable: "--font-serif",
+  style: "italic",
+  weight: "600 800",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alandev05.com"),
