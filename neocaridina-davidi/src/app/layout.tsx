@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Pond from "@/pond/Pond";
 import "./globals.css";
 
-const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
-/* Fraunces ships with the site (SIL OFL): fetched from Google at build time, its URL sometimes came back
+/* both fonts ship with the site (SIL OFL): fetched from Google at build time, their URLs sometimes came back
    in a dynamic form Turbopack cannot resolve, and the production build failed */
+const mono = localFont({
+  src: [
+    { path: "../fonts/geist-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/geist-mono-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/geist-mono-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-mono",
+  display: "swap",
+});
 const fraunces = localFont({
   src: "../fonts/fraunces-italic-latin.woff2",
   style: "italic",
