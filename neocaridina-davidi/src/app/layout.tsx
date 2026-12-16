@@ -9,7 +9,6 @@ const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], weight: [
    in a dynamic form Turbopack cannot resolve, and the production build failed */
 const fraunces = localFont({
   src: "../fonts/fraunces-italic-latin.woff2",
-  variable: "--font-serif",
   style: "italic",
   weight: "600 800",
   display: "swap",
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${mono.variable} ${fraunces.variable}`}>
+      <body className={mono.variable}>
         <Pond nameFamily={fraunces.style.fontFamily} monoFamily={mono.style.fontFamily}>
           {children}
         </Pond>

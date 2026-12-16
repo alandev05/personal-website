@@ -7,10 +7,7 @@ import { createScene } from "./engine";
 import { PORTRAIT } from "@/data/site";
 
 type Scene = {
-  W: number;
-  H: number;
   floorDraw: ((g: CanvasRenderingContext2D, o: { vw: number; vh: number }) => void) | null;
-  onFrame: ((now: number) => void) | null;
   drop: (x: number, y: number, amt: number, rad: number) => void;
   feed: (x: number, y: number) => void;
   rebuildTitle: () => void;

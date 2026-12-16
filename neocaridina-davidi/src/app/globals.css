@@ -7,7 +7,6 @@
   --water: #173a3c;
   --lift: 0 2px 10px rgba(4, 20, 20, 0.7);
   --mono: var(--font-mono), ui-monospace, Menlo, monospace;
-  --serif: var(--font-serif), Georgia, serif;
   --x0: clamp(24px, 5vw, 72px);
   --list-w: clamp(330px, 27vw, 400px);
   --pane-r: clamp(20px, 4vw, 64px);
@@ -89,7 +88,6 @@ a {
   display: block;
   --title-from: #f3ece0;
   --title-to: #f3ece0;
-  --title-glow: 0;
   --pond: #0f3533;
   filter: drop-shadow(var(--lift));
 }
@@ -124,9 +122,6 @@ a {
   font: 500 32px/1.2 var(--mono);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-}
-.amber {
-  color: var(--amber);
 }
 
 /* ── projects: the names on the water ── */
@@ -323,22 +318,17 @@ a {
   margin: -10px -14px 6px 0;
 }
 /* with nothing on its left, the header gives its row back: the × sits beside the title */
-.pane-head:not(:has(.pane-label, .back)) {
+.pane-head:not(:has(.back)) {
   justify-content: flex-end;
   margin-bottom: -34px;
-}
-.pane-label,
-.back {
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
 }
 .back {
   display: flex;
   align-items: center;
   min-height: 40px;
+  font-size: 11px;
   letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--amber);
 }
 .back:hover {
