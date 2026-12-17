@@ -175,6 +175,8 @@ export type Role = {
   /** the parent branch is on hold while this runs (drawn dashed): a summer internship away from classes */
   away?: boolean;
   bullets: string[];
+  /** coursework by semester, newest first: CS-related only, labs and seminars folded into their course */
+  terms?: { term: string; courses: { code: string; title: string; instructors?: string[] }[] }[];
 };
 
 /** newest first */
@@ -234,18 +236,68 @@ export const EXPERIENCE: Role[] = [
     dates: "Sep 2023 – Dec 2026",
     from: 2023.67,
     to: 2026.92,
-    bullets: ["Where most of these projects started, as weekend hackathons."],
+    bullets: [],
+    terms: [
+      {
+        term: "Fall 2026",
+        courses: [
+          { code: "CS 4220", title: "Information Retrieval", instructors: ["David Smith"] },
+          { code: "CS 4400", title: "Programming Languages", instructors: ["Joshua Gancher"] },
+          { code: "CS 4550", title: "Web Development", instructors: ["Jose Annunziato"] },
+        ],
+      },
+      {
+        term: "Fall 2025",
+        courses: [
+          { code: "CS 4535", title: "Industry Practicum", instructors: ["Mark Fontenot", "Wendy Truran"] },
+          { code: "CS 4700", title: "Network Fundamentals", instructors: ["Alden Jackson"] },
+          { code: "EECE 2310", title: "Digital Design & Computer Architecture", instructors: ["John Kimani"] },
+        ],
+      },
+      {
+        term: "Summer 2025",
+        courses: [{ code: "CS 3520", title: "Programming in C++", instructors: ["Adeel Bhutta"] }],
+      },
+      {
+        term: "Spring 2025",
+        courses: [
+          { code: "CS 2800", title: "Logic & Computation", instructors: ["Joshua Gancher"] },
+          { code: "CS 3650", title: "Computer Systems", instructors: ["Peter Desnoyers"] },
+          { code: "CS 3800", title: "Theory of Computation", instructors: ["Walter Schnyder"] },
+        ],
+      },
+      {
+        term: "Fall 2024",
+        courses: [
+          { code: "CS 3000", title: "Algorithms & Data", instructors: ["Akshar Varma"] },
+          { code: "CS 3500", title: "Object-Oriented Design", instructors: ["Lucia Nunez"] },
+          { code: "CY 2550", title: "Foundations of Cybersecurity", instructors: ["Abhi Shelat"] },
+          { code: "DS 3000", title: "Foundations of Data Science", instructors: ["Eric Gerber"] },
+        ],
+      },
+      {
+        term: "Spring 2024",
+        courses: [{ code: "CS 2510", title: "Fundamentals of Computer Science 2", instructors: ["Nate Derbinsky", "Benjamin Hescott"] }],
+      },
+      {
+        term: "Fall 2023",
+        courses: [
+          { code: "CS 1800", title: "Discrete Structures", instructors: ["Matt Higger"] },
+          { code: "CS 2500", title: "Fundamentals of Computer Science 1", instructors: ["Nate Derbinsky"] },
+        ],
+      },
+    ],
   },
 ];
 
 export const ABOUT = {
   paragraphs: [
-    "Hi! I’m Alan, and I love building tech that makes an impact. I’m a third-year Computer Science student at Northeastern, and I’m building Ceed.",
-    "I fell in love with coding at my first hackathon, HackBrown. It showed me how much could be done: you only have to start. Since then I’ve been at 100%, on everything from AI-powered apps to full-stack web platforms, and I love the complex problems that come with turning ideas into functional, beautiful things.",
-    "When I’m not coding, you can find me playing volleyball, cooking the best food, or taking super aesthetic photos.",
-  ],
+  "I'm Alan, a fourth-year Computer Science student at Northeastern. I love to bring perspective into old problems, crafting fast and reliable solutions. Most recently at Amazon, I built an AI agent that automated (what was previously multi-week) performance investigations and helped to redefine our team's standards for agentic workflows, including how we defined and engineered agent context.",
+  "At my first hackathon, HackBrown, I watched small teams sprint to turn ideas into working products in a single weekend. It changed my perspective on how much an individual could achieve, and I've carried that mindset into every day since, approaching problems with urgency and belief in its success.",
+  "Outside of engineering, I'm a competitor at heart. In high school, I won state titles in hurdles and long jump, earned All-American honors twice, and held multiple school records. That same drive follows me everywhere, from reaching Radiant in Valorant to climbing multiple V6 boulders to teaching myself to backflip in a day. I love chasing the nth level, and the discipline and lessons I learn shape everything I do."
+],
   links: [
-    { label: "Email", href: "mailto:nguyen.ala@northeastern.edu" },
+    { label: "Email", href: "mailto:alandnguyen1@gmail.com" },
     { label: "GitHub", href: "https://github.com/alandev05" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/alandoannguyen/" },
     { label: "Resume", href: "/files/alan_nguyen_resume.pdf" },
@@ -256,4 +308,4 @@ export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === s
 export const roleBySlug = (slug: string) => EXPERIENCE.find((r) => r.slug === slug);
 
 /* the About photo, and the part of it to show (fractions of the photo): me on the floor with the laptop, not the empty desk */
-export const PORTRAIT = { src: "/about.jpg", alt: "Alan sitting on the floor against a wall, typing on a laptop", crop: { x: 0.04, y: 0.15, w: 0.72, h: 0.85 } };
+export const PORTRAIT = { src: "/about.jpg", alt: "A photo of me working at a hackathon :)", crop: { x: 0.04, y: 0.15, w: 0.72, h: 0.85 } };

@@ -417,6 +417,46 @@ a {
   height: 6px;
   background: var(--amber);
 }
+/* coursework, by semester (the Northeastern pane): code, title, then instructors one per line */
+.terms {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(243, 236, 224, 0.16);
+  font-size: 11px;
+}
+.terms > .row-label {
+  margin: 0 0 12px;
+}
+.term {
+  margin: 0 0 10px;
+}
+.term-name {
+  margin: 0 0 2px;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  line-height: 18px;
+}
+.term ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.term li {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr) 16ch;
+  gap: 0 10px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.term .code {
+  color: var(--ink-soft);
+}
+.term .instructors {
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: pre-line;
+}
 .details {
   display: grid;
   place-items: center;
