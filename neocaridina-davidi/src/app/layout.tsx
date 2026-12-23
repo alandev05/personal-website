@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import Pond from "@/pond/Pond";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Pond nameFamily={fraunces.style.fontFamily} monoFamily={mono.style.fontFamily}>
           {children}
         </Pond>
+        <Analytics />
       </body>
     </html>
   );
